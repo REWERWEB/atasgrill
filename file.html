@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atas Grill Lippstadt | Doener, Lahmacun & Grillgerichte</title>
+  <meta name="description" content="Atas Grill in Lippstadt - frische Doener, Lahmacun und Grillgerichte. Hier findest du Oeffnungszeiten, Standort und Kontaktmoeglichkeiten." />
+  <style>
+    :root {
+      --bg: #0f0f10;
+      --bg-soft: #18181b;
+      --card: #202024;
+      --text: #f4f4f5;
+      --muted: #b3b3bb;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --line: #2a2a31;
+      --white: #ffffff;
+      --max: 1180px;
+      --radius: 18px;
+      --shadow: 0 12px 35px rgba(0,0,0,0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #111 0%, #18181b 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--max));
+      margin: 0 auto;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: 0.2s ease;
+      border: 2px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #111;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      border-color: var(--line);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15,15,16,0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 76px;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      color: var(--muted);
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--white);
+    }
+
+    .hero {
+      padding: 84px 0 56px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 4.4rem);
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 62ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .info-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .info-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-box strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--white);
+    }
+
+    .info-box span {
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .hero-card {
+      background: linear-gradient(160deg, #24242a 0%, #17171b 100%);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 28px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-photo {
+      height: 420px;
+      border-radius: 22px;
+      background:
+        linear-gradient(rgba(0,0,0,0.28), rgba(0,0,0,0.42)),
+        url('[static.where-e.com](https://static.where-e.com/Germany/Soest/Lippstadt/Atas-Grill_cd9a9a55f744012f7137bd215bac9c46.jpg)') center/cover no-repeat;
+    }
+
+    section {
+      padding: 42px 0;
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+      margin-bottom: 12px;
+    }
+
+    .section-text {
+      color: var(--muted);
+      max-width: 70ch;
+      margin-bottom: 24px;
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    .menu-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .menu-item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .menu-item h4 {
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .menu-item p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .hours {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .hours-card,
+    .location-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    .hours-table tr:not(:last-child) td {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hours-table td {
+      padding: 12px 0;
+      vertical-align: top;
+    }
+
+    .hours-table td:last-child {
+      text-align: right;
+      color: var(--white);
+      font-weight: 700;
+    }
+
+    .hours-note {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 14px;
+    }
+
+    .location-card p {
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .contact-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .gallery img {
+      border-radius: 18px;
+      height: 250px;
+      width: 100%;
+      object-fit: cover;
+      border: 1px solid var(--line);
+    }
+
+    .cta {
+      margin: 30px 0 12px;
+      background: linear-gradient(135deg, #f59e0b 0%, #fb923c 100%);
+      color: #111;
+      border-radius: 26px;
+      padding: 34px;
+    }
+
+    .cta h3 {
+      font-size: clamp(1.5rem, 3vw, 2.3rem);
+      margin-bottom: 10px;
+    }
+
+    .cta p {
+      max-width: 60ch;
+      margin-bottom: 18px;
+      color: rgba(17,17,17,0.82);
+      font-weight: 600;
+    }
+
+    footer {
+      padding: 32px 0 46px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer .footer-box {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--line);
+      padding-top: 22px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .cards-3,
+      .menu-list,
+      .hours,
+      .gallery,
+      .info-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-photo {
+        height: 320px;
+      }
+
+      .nav {
+        flex-direction: column;
+        justify-content: center;
+        padding: 14px 0;
+      }
+
+      .nav-links {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="logo">ATAS <span>GRILL</span></a>
+      <nav class="nav-links">
+        <a href="#ueber-uns">Ueber uns</a>
+        <a href="#speisekarte">Speisekarte</a>
+        <a href="#oeffnungszeiten">Oeffnungszeiten</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Atas Grill in Lippstadt</span>
+          <h1>Frischer Doener, Lahmacun und Grillgenuss mitten in Lippstadt</h1>
+          <p>
+            Willkommen bei Atas Grill. Bei uns bekommst du herzhafte Klassiker der
+            türkischen Kueche - frisch zubereitet, schnell serviert und ideal fuer
+            Mittagspause, Abendessen oder den kleinen Hunger zwischendurch.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#kontakt">Standort ansehen</a>
+            <a class="btn btn-secondary" href="[instagram.com](https://www.instagram.com/atasgrill/?hl=de)" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </div>
+
+          <div class="info-strip">
+            <div class="info-box">
+              <strong>Standort</strong>
+              <span>Spielplatzstrasse, 59555 Lippstadt</span>
+            </div>
+            <div class="info-box">
+              <strong>Oeffnungszeiten</strong>
+              <span>Mo-Sa 11:00-21:30<br />So & Feiertage 12:00-21:30</span>
+            </div>
+            <div class="info-box">
+              <strong>Kueche</strong>
+              <span>Doener, Lahmacun und Grillgerichte</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-photo" aria-label="Atas Grill Bild"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ueber-uns">
+      <div class="container">
+        <h2 class="section-title">Ehrlicher Geschmack, schnell auf dem Tisch</h2>
+        <p class="section-text">
+          Atas Grill steht in Lippstadt fuer saftige Fleischgerichte, frisch belegte
+          Doener und warme, aromatische Spezialitaeten. Die Seite ist so aufgebaut,
+          dass Gaeste sofort finden, was wichtig ist: was es gibt, wann geoeffnet ist
+          und wo der Laden liegt.
+        </p>
+
+        <div class="cards-3">
+          <article class="card">
+            <h3>Frisch zubereitet</h3>
+            <p>
+              Klassiker wie Doener und Lahmacun werden schnell serviert und passen
+              perfekt fuer Mittag, Abend oder Take-away.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Zentral in Lippstadt</h3>
+            <p>
+              Der Standort in Lippstadt macht Atas Grill gut erreichbar fuer Laufkundschaft,
+              Stammgaeste und spontane Besuche.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Einfach bestellen</h3>
+            <p>
+              Die Website fuehrt Besucher ohne Umwege zu Oeffnungszeiten, Social Media
+              und Kontaktinformationen.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="speisekarte">
+      <div class="container">
+        <h2 class="section-title">Beliebte Gerichte</h2>
+        <p class="section-text">
+          Diese Beispielkarte basiert auf den oeffentlich erkennbaren Hinweisen zu
+          Doener, Lahmacun und Grillgerichten. Preise und exakte Angebote solltest du
+          spaeter mit der echten Speisekarte ersetzen.
+        </p>
+
+        <div class="menu-list">
+          <div class="menu-item">
+            <h4>Doener im Brot</h4>
+            <p>Knuspriges Brot, saftiges Fleisch, frischer Salat und Sauce nach Wahl.</p>
+          </div>
+          <div class="menu-item">
+            <h4>Doener Teller</h4>
+            <p>Mit Beilage, Salat und einer grosszuegigen Portion Fleisch.</p>
+          </div>
+          <div class="menu-item">
+            <h4>Lahmacun</h4>
+            <p>Duenner Teig mit wuerziger Mischung, frisch gebacken und lecker belegt.</p>
+          </div>
+          <div class="menu-item">
+            <h4>Grillgerichte</h4>
+            <p>Herzhafte Fleischspezialitaeten frisch vom Grill fuer den grossen Hunger.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="oeffnungszeiten">
+      <div class="container">
+        <h2 class="section-title">Oeffnungszeiten & Standort</h2>
+        <p class="section-text">
+          Alle wichtigen Infos auf einen Blick - damit deine Gaeste sofort wissen, wann
+          sie vorbeikommen koennen.
+        </p>
+
+        <div class="hours">
+          <div class="hours-card">
+            <h3>Oeffnungszeiten</h3>
+            <table class="hours-table">
+              <tr>
+                <td>Montag</td>
+                <td>11:00 - 21:30</td>
+              </tr>
+              <tr>
+                <td>Dienstag</td>
+                <td>11:00 - 21:30</td>
+              </tr>
+              <tr>
+                <td>Mittwoch</td>
+                <td>11:00 - 21:30</td>
+              </tr>
+              <tr>
+                <td>Donnerstag</td>
+                <td>11:00 - 21:30</td>
+              </tr>
+              <tr>
+                <td>Freitag</td>
+                <td>11:00 - 21:30</td>
+              </tr>
+              <tr>
+                <td>Samstag</td>
+                <td>11:00 - 21:30</td>
+              </tr>
+              <tr>
+                <td>Sonntag / Feiertage</td>
+                <td>12:00 - 21:30</td>
+              </tr>
+            </table>
+            <p class="hours-note">
+              Bitte Oeffnungszeiten vor Veroeffentlichung noch einmal direkt mit dem
+              Inhaber abgleichen.
+            </p>
+          </div>
+
+          <div class="location-card" id="kontakt">
+            <h3>Kontakt & Adresse</h3>
+            <p>
+              <strong>Atas Grill</strong><br />
+              Spielplatzstrasse<br />
+              59555 Lippstadt
+            </p>
+            <div class="contact-box">
+              <a class="btn btn-primary" href="[google.com](https://www.google.com/maps/search/?api=1&query=Atas+Grill+Spielplatzstra%C3%9Fe+59555+Lippstadt)" target="_blank" rel="noopener noreferrer">Route planen</a>
+              <a class="btn btn-secondary" href="[instagram.com](https://www.instagram.com/atasgrill/?hl=de)" target="_blank" rel="noopener noreferrer">Instagram ansehen</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galerie">
+      <div class="container">
+        <h2 class="section-title">Einblicke</h2>
+        <p class="section-text">
+          Mit echten Fotos von Gerichten, Theke oder Aussenbereich wirkt die Seite sofort
+          vertrauenswuerdiger. Fuer den Start habe ich Beispielbilder eingebunden.
+        </p>
+
+        <div class="gallery">
+          <img src="[static.where-e.com](https://static.where-e.com/Germany/Soest/Lippstadt/Atas-Grill_961552f97004d9b7c2a9c2571e91c042.jpg)" alt="Atas Grill Bild 1" />
+          <img src="[static.where-e.com](https://static.where-e.com/Germany/Soest/Lippstadt/Atas-Grill_507b62ff680620e3fd21d5c5d5ee5204.jpg)" alt="Atas Grill Bild 2" />
+          <img src="[static.where-e.com](https://static.where-e.com/Germany/Soest/Lippstadt/Atas-Grill_78d585aee203ffb2697673aa128106d9.jpg)" alt="Atas Grill Bild 3" />
+        </div>
+
+        <div class="cta">
+          <h3>Hungrig geworden?</h3>
+          <p>
+            Komm vorbei und geniesse frische Spezialitaeten bei Atas Grill in Lippstadt.
+          </p>
+          <a class="btn btn-secondary" href="#oeffnungszeiten">Oeffnungszeiten ansehen</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-box">
+      <p>© 2026 Atas Grill Lippstadt</p>
+      <p>Website-Konzept fuer lokalen Imbiss / Restaurantauftritt</p>
+    </div>
+  </footer>
+</body>
+</html>
